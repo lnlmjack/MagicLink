@@ -1,5 +1,89 @@
 <!DOCTYPE html>
+<html lang="pt-BR"><!DOCTYPE html>
 <html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso - MagicLink</title>
+  <style>
+    body {
+      background: #0b0f14;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: #141a23;
+      padding: 28px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    h2 { margin-top: 0; font-size: 20px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #2a3441;
+      background: #0b0f14;
+      color: #fff;
+      font-size: 16px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #0b0f14;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #erro {
+      color: #ef4444;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>MagicLink</h2>
+    <input type="password" id="senha" placeholder="Digite a senha" autofocus>
+    <button onclick="entrar()">Entrar</button>
+    <div id="erro">Senha incorreta</div>
+  </div>
+
+  <script>
+    const SENHA_CORRETA = "2269756"; // Troque 1234 pela senha que você quiser
+    const PAINEL_URL = "https://script.google.com/macros/s/AKfycbxViHAyyZfHmKNjoRfzXf17nu9NXHtWps_l27nCgWGX9w7qzom8oBlzaelzkHiq57g/exec";
+
+    function entrar() {
+      const digitada = document.getElementById("senha").value;
+      if (digitada === SENHA_CORRETA) {
+        window.location.replace(PAINEL_URL);
+      } else {
+        document.getElementById("erro").style.display = "block";
+      }
+    }
+
+    document.getElementById("senha").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") entrar();
+    });
+  </script>
+</body>
+</html>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxViHAyyZfHmKNjoRfzXf17nu9NXHtWps_l27nCgWGX9w7qzom8oBlzaelzkHiq57g/exec">
