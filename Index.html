@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+</head>
+<body style="background:#fff;margin:0;">
+  <script>
+    const SCRIPT_URL = "COLE_SEU_LINK_EXEC_AQUI";
+
+    fetch(SCRIPT_URL + "?json=1")
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.url) {
+          window.location.replace(data.url);
+        }
+      });
+  </script>
+</body>
+</html>
