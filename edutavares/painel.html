@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso ao Painel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0b0f14; color: #f1f5f9; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .box { background: #131922; border: 1px solid #1e293b; border-radius: 14px; padding: 24px; width: 100%; max-width: 340px; text-align: center; }
+    h2 { font-size: 18px; margin-bottom: 14px; }
+    input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0b0f14; color: #fff; font-size: 15px; margin-bottom: 12px; text-align: center; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: 700; font-size: 15px; cursor: pointer; }
+    #erro { color: #fda4af; font-size: 13px; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>MagicLink</h2>
+    <input type="password" id="senha" placeholder="Digite a senha">
+    <button onclick="entrar()">Entrar</button>
+    <div id="erro">Senha incorreta</div>
+  </div>
+
+  <script>
+    const SENHA_CORRETA = "edu123";
+    const URL_PAINEL = "https://script.google.com/macros/s/AKfycbzNui-t0kmi5b4ee2mRNcUd9Nui1Hy3oOR1RSNzn0z7QXERpXJZpygBMpmkDqbY5vw/exec";
+
+    function entrar() {
+      const digitada = document.getElementById("senha").value;
+      if (digitada === SENHA_CORRETA) {
+        window.location.replace(URL_PAINEL);
+      } else {
+        document.getElementById("erro").style.display = "block";
+      }
+    }
+
+    document.getElementById("senha").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") entrar();
+    });
+  </script>
+</body>
+</html>
