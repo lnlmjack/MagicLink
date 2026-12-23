@@ -21,20 +21,28 @@
 <body>
   <div id="msg"></div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzNui-t0kmi5b4ee2mRNcUd9Nui1Hy3oOR1RSNzn0z7QXERpXJZpygBMpmkDqbY5vw/exec?api=1";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzNui-t0kmi5b4ee2mRNcUd9Nui1Hy3oOR1RSNzn0z7QXERpXJZpygBMpmkDqbY5vw/exec?api=1&_t=" + Date.now();
 
-    fetch(API_URL)
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        if (data && data.url) {
-          window.location.replace(data.url);
-        } else {
-          document.getElementById("msg").textContent = "Nenhum efeito ativo no painel.";
-        }
-      })
-      .catch(function() {
-        window.location.replace(API_URL.replace("?api=1", "?go=1"));
-      });
+    function redirecionar(tentativa) {
+      fetch(API_URL, { cache: "no-store" })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data && data.url) {
+            window.location.replace(data.url);
+          } else {
+            document.getElementById("msg").textContent = "Nenhum efeito ativo no painel.";
+          }
+        })
+        .catch(function() {
+          if (tentativa < 2) {
+            setTimeout(function() { redirecionar(tentativa + 1); }, 500);
+          } else {
+            document.getElementById("msg").textContent = "Erro de conexão. Tente novamente.";
+          }
+        });
+    }
+
+    redirecionar(1);
   </script>
 </body>
 </html>
